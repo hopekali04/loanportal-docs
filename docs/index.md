@@ -5,10 +5,10 @@ A comprehensive loan calculator and application management system built with ent
 ## 🏗️ Architecture Overview
 
 - **Backend**: Spring Boot 3.x with Java 17, implementing clean architecture patterns
-- **Frontend**: React 18 with TypeScript for type-safe, scalable UI development  
+- **Frontend**: SvelteKit 2.x with Tailwind CSS for modern, Apple-inspired UI development  
 - **Database**: PostgreSQL with Redis caching for optimal performance
 - **Security**: JWT-based authentication with Spring Security, BCrypt password hashing
-- **Testing**: Comprehensive test suite with JUnit, Testcontainers, and Cypress
+- **Testing**: Comprehensive test suite with JUnit, Testcontainers, and Playwright
 - **Deployment**: Docker containerization with CI/CD pipeline support
 
 ## 🚀 Features
@@ -69,13 +69,12 @@ docker-compose up -d
 
 ```bash
 # Backend
-cd backend
 ./mvnw spring-boot:run
 
 # Frontend (in another terminal)
-cd frontend
+cd frontend/loanme-ui
 npm install
-npm start
+npm run dev
 
 # Database (PostgreSQL with Docker)
 docker run -d --name postgres-loan \
@@ -89,8 +88,8 @@ docker run -d --name postgres-loan \
 
 | Role | Email | Password | Capabilities |
 |------|-------|----------|-------------|
-| Admin | admin@loanportal.com | Admin@123 | Full system access |
-| User | user@example.com | User@123 | Loan applications |
+| Admin | <admin@loanportal.com> | Admin@123 | Full system access |
+| User | <user@example.com> | User@123 | Loan applications |
 
 ## 📊 Database Schema
 
@@ -128,7 +127,6 @@ docker run -d --name postgres-loan \
 ### Backend Testing
 
 ```bash
-cd backend
 ./mvnw test                    # Unit tests
 ./mvnw test -Pintegration      # Integration tests
 ./mvnw verify                  # All tests + code coverage
@@ -137,7 +135,7 @@ cd backend
 ### Frontend Testing  
 
 ```bash
-cd frontend
+cd frontend/loanme-ui
 npm test                       # Unit tests
 npm run test:e2e              # End-to-end tests
 npm run test:coverage         # Coverage report
@@ -189,8 +187,8 @@ The project includes GitHub Actions workflows for:
 
 Interactive API documentation is available at:
 
-- **Swagger UI**: http://localhost:8080/swagger-ui.html
-- **OpenAPI Spec**: http://localhost:8080/v3/api-docs
+- **Swagger UI**: <http://localhost:8080/swagger-ui.html>
+- **OpenAPI Spec**: <http://localhost:8080/v3/api-docs>
 
 ### Key Endpoints
 
@@ -252,4 +250,4 @@ This project demonstrates enterprise-level full-stack development skills includi
 - **DevOps Integration**: Docker, CI/CD, and deployment automation
 - **Documentation**: Thorough documentation and API specifications
 
-Perfect for showcasing fintech and banking software engineering capabilities
+Perfect for showcasing fintech and banking software engineering capabilities.
